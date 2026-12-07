@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const headerEl =
       targetSection.querySelector('.section-header-left, .section-header-center, .omoi-sticky-head') ||
       targetSection;
-    const navHeight = stickyNav ? stickyNav.getBoundingClientRect().height : 0;
+    const navHeight = stickyNav ? Math.max(0, stickyNav.getBoundingClientRect().bottom) : 0;
     const offsetMargin = 24;
     return Math.max(0, window.scrollY + headerEl.getBoundingClientRect().top - navHeight - offsetMargin);
   };
@@ -335,14 +335,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeModalBtn = document.getElementById('closeReserveModal');
   const courseSelect = document.getElementById('reserveCourse');
   const courseCtrl = customSelectControllers.find((ctrl) => ctrl.select === courseSelect);
+  let lastFocusedTrigger = null;
 
   const openReserveModal = () => {
     if (!reserveModal) return;
+    lastFocusedTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeDrawer();
     if (modalBody) modalBody.scrollTop = 0;
     reserveModal.classList.add('is-open');
     reserveModal.setAttribute('aria-hidden', 'false');
     syncBodyScrollLock();
+    closeModalBtn?.focus({ preventScroll: true });
   };
 
   const closeReserveModal = () => {
@@ -351,6 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
     reserveModal.setAttribute('aria-hidden', 'true');
     customSelectControllers.forEach((ctrl) => ctrl.close());
     syncBodyScrollLock();
+    if (lastFocusedTrigger && document.contains(lastFocusedTrigger)) {
+      lastFocusedTrigger.focus({ preventScroll: true });
+    }
+    lastFocusedTrigger = null;
   };
 
   document.querySelectorAll('[data-open-reserve]').forEach((btn) => {
@@ -486,7 +493,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 遷移先ページの到着時にヴェールを滑らかに解除 / 전환 완료 페이지 진입 시 페이드 베일 부드럽게 해제
   if (rootEl.classList.contains('is-lang-entering')) {
-    sessionStorage.removeItem('enn_lang_transition');
+    try {
+      sessionStorage.removeItem('enn_lang_transition');
+    } catch (_) {}
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         rootEl.classList.remove('is-lang-entering');
@@ -509,7 +518,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (prefersReducedMotion.matches) return;
 
       e.preventDefault();
-      sessionStorage.setItem('enn_lang_transition', '1');
+      try {
+        sessionStorage.setItem('enn_lang_transition', '1');
+      } catch (_) {}
       rootEl.classList.add('is-lang-leaving');
 
       setTimeout(() => {

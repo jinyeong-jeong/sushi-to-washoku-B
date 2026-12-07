@@ -47,18 +47,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- 外部CSSライブラリ / 외부 CSS 라이브러리 -->
+  <!-- 外部CSSライブラリ（バージョン固定） / 외부 CSS 라이브러리 (버전 고정) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
 
   <!-- B案専用スタイルシート / B안 전용 스타일시트 -->
-  <link rel="stylesheet" href="./style.css?v=21">
+  <link rel="stylesheet" href="./style.css?v=23">
 
-  <!-- 言語切り替え時の初期フェード制御（ちらつき防止） / 언어 전환 시 초기 페이드 제어 (깜빡임 방지) -->
+  <!-- 言語切り替え時の初期フェード制御（ちらつき防止・ストレージ制限環境対応）
+       언어 전환 시 초기 페이드 제어 (깜빡임 방지 · 스토리지 차단 환경 예외 방어) -->
   <script>
-    if (sessionStorage.getItem('enn_lang_transition') === '1') {
-      document.documentElement.classList.add('is-lang-entering');
-    }
+    try {
+      if (sessionStorage.getItem('enn_lang_transition') === '1') {
+        document.documentElement.classList.add('is-lang-entering');
+      }
+    } catch (_) {}
   </script>
 </head>
 <body>
@@ -66,7 +69,7 @@
   <!-- スクロール追従ミニマル固定ヘッダー / 스크롤 시 나타나는 미니멀 고정 상단 바 -->
   <header class="sticky-nav" id="stickyNav">
     <a href="#top" class="sticky-brand">
-      <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn Logo" width="30" height="30">
+      <img src="./img/logo.svg" alt="Sushi & Washoku Enn Logo" width="30" height="30">
       <span>Sushi &amp; Washoku Enn</span>
     </a>
     <nav class="sticky-links" aria-label="Main navigation">
@@ -179,7 +182,7 @@
       <!-- 左中央ブランドタイポグラフィ / 좌측 중앙 브랜드 타이포그래피 -->
       <div class="hero-brand-cluster">
         <div class="hero-logo-mark">
-          <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn Logo" width="60" height="60">
+          <img src="./img/logo.svg" alt="Sushi & Washoku Enn Logo" width="60" height="60">
         </div>
         <h1 class="hero-main-name">Sushi &amp; Washoku Enn</h1>
         <p class="hero-en-sub">SUSHITOWASHOKU ENN — SENDAI</p>
@@ -539,7 +542,7 @@
   <footer class="ed-footer">
     <div class="editorial-container footer-inner">
       <div class="footer-brand">
-        <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn" width="40" height="40" loading="lazy">
+        <img src="./img/logo.svg" alt="Sushi & Washoku Enn" width="40" height="40" loading="lazy">
         <div>
           <strong>Sushi &amp; Washoku Enn</strong>
           <address class="footer-address">1F DK Ichibancho Bldg., 2-7-9 Ichibancho, Aoba-ku, Sendai, Miyagi</address>
@@ -654,8 +657,8 @@
     </div>
   </div>
 
-  <!-- 外部JSライブラリ＆メインスクリプト / 외부 JS 라이브러리 & 메인 스크립트 -->
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script src="./script.js?v=8"></script>
+  <!-- 外部JSライブラリ（バージョン固定）＆メインスクリプト / 외부 JS 라이브러리 (버전 고정) & 메인 스크립트 -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="./script.js?v=10"></script>
 </body>
 </html>

@@ -939,18 +939,17 @@ img {
 }
 
 .feature-title ruby {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+  ruby-position: over;
+  -webkit-ruby-position: before;
+  ruby-align: center;
 }
 
 .feature-title ruby rt {
-  position: absolute;
-  top: -20px;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 1px;
   color: var(--text-pure);
+  line-height: 1.2;
 }
 
 .feature-desc {
@@ -1050,12 +1049,10 @@ img {
 }
 
 .course-name {
-  display: inline-flex;
-  align-items: baseline;
-  padding-top: 22px;
   font-size: 25px;
   letter-spacing: 4px;
   font-weight: 500;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -1064,23 +1061,20 @@ img {
   color: var(--accent-gold);
 }
 
+/* ブラウザ標準ルビ配置を使用（iOS Safariでの下落ちを防止）
+   브라우저 표준 루비 배치 사용 (iOS Safari에서 요미가나가 글자 아래로 내려가는 현상 방지) */
 .course-name ruby {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+  ruby-position: over;
+  -webkit-ruby-position: before;
+  ruby-align: center;
 }
 
 .course-name ruby rt {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--accent-gold);
+  line-height: 1.2;
 }
 
 .ed-course-line {
@@ -1574,6 +1568,8 @@ img {
 .modal-body {
   flex: 1 1 auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 32px 44px 44px;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -2100,38 +2096,33 @@ span.flatpickr-weekday {
 }
 
 /* ==========================================================================
-   日本語タイポグラフィ調整（不自然な1文字改行・孤立文字の防止）
-   일본어 타이포그래피 최적화 (어중간한 1글자 줄바꿈·외톨이 글자 방지)
+   日本語タイポグラフィ調整（禁則処理・本文の両端揃え・中央見出しバランス）
+   일본어 타이포그래피 최적화 (금칙 처리 · 본문 양끝 정렬 · 중앙 제목 밸런스)
    ========================================================================== */
 html[lang="ja"] {
   line-break: strict;
   overflow-wrap: break-word;
 }
 
-html[lang="ja"] .hero-tagline,
-html[lang="ja"] .editorial-lead,
+/* 中央揃えの短い見出し・案内文のみバランス改行 / 가운데 정렬 짧은 제목·안내문만 밸런스 줄바꿈 */
 html[lang="ja"] .divider-quote,
-html[lang="ja"] .chapter-title,
 html[lang="ja"] .chapter-sub,
-html[lang="ja"] .feature-title,
-html[lang="ja"] .course-name,
 html[lang="ja"] .gateway-title,
 html[lang="ja"] .gateway-desc,
 html[lang="ja"] .modal-title,
-html[lang="ja"] .modal-subtitle {
-  word-break: auto-phrase;
+html[lang="ja"] .modal-subtitle,
+html[lang="ja"] .menu-footnotes p {
   text-wrap: balance;
 }
 
+/* 日本語本文は左右の端を綺麗に揃えて左寄りの偏りを防止 / 일본어 본문은 양끝 정렬로 좌측 쏠림 방지 */
 html[lang="ja"] .editorial-paragraphs p,
 html[lang="ja"] .chapter-intro,
 html[lang="ja"] .feature-desc,
-html[lang="ja"] .feature-note,
 html[lang="ja"] .journal-lead-desc,
-html[lang="ja"] .ed-course-note,
-html[lang="ja"] .menu-footnotes p {
-  word-break: auto-phrase;
-  text-wrap: pretty;
+html[lang="ja"] .ed-course-note {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 /* ==========================================================================
@@ -2230,10 +2221,11 @@ html[lang="en"] .ed-outline-btn {
 }
 
 @media screen and (max-width: 960px) {
-  /* モバイル・タブレットではヒーロー上部から常にメニューにアクセス可能にし、セーフエリアと一体化
-     모바일·태블릿에서는 히어로 상단에서도 항상 메뉴 버튼 접근 가능 + 노치/상태바 영역과 일체화 */
+  /* モバイル・タブレットではヘッダーを上方向（-100px）まで拡張し、iOSステータスバー背後の透け・浮きを解消
+     모바일·태블릿에서는 헤더 배경을 상단(-100px)까지 확장해 iOS 상태바 뒤 비침과 붕 떠보임 해결 */
   .sticky-nav {
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 5vw 12px;
+    top: -100px;
+    padding: calc(112px + env(safe-area-inset-top, 0px)) 5vw 12px;
     transform: translateY(0);
     opacity: 1;
     background: transparent;
@@ -2244,9 +2236,9 @@ html[lang="en"] .ed-outline-btn {
 
   .sticky-nav.is-scrolled,
   .sticky-nav.is-shown {
-    background: rgba(5, 5, 5, 0.88);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    background: rgba(5, 5, 5, 0.90);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border-bottom-color: var(--border-faint);
   }
 
@@ -2447,6 +2439,22 @@ html[lang="en"] .ed-outline-btn {
   }
 }
 
+/* モバイル・狭幅タブレットでフッターメニューを3×2で均等整列
+   모바일·좁은 태블릿에서 푸터 메뉴를 3개×2줄로 균등 정렬 */
+@media screen and (max-width: 768px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 18px 16px;
+    width: 100%;
+  }
+
+  .footer-links a {
+    white-space: nowrap;
+  }
+}
+
 @media screen and (max-width: 600px) {
   .pc-br {
     display: none;
@@ -2577,22 +2585,6 @@ html[lang="en"] .ed-outline-btn {
   .footer-copy {
     font-size: 12.5px;
     letter-spacing: 1px;
-  }
-}
-
-/* モバイル・狭幅タブレットでフッターメニューを3×2で均等整列
-   모바일·좁은 태블릿에서 푸터 메뉴를 3개×2줄로 균등 정렬 */
-@media screen and (max-width: 768px) {
-  .footer-links {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-    gap: 18px 16px;
-    width: 100%;
-  }
-
-  .footer-links a {
-    white-space: nowrap;
   }
 }
 
