@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sushi &amp; Washoku Enn | Intimate Hideaway in Sendai (4 Parties / Day)</title>
+
+  <!-- Webフォント / 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 外部CSSライブラリ / 외부 CSS 라이브러리 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- B案専用スタイルシート / B안 전용 스타일시트 -->
+  <link rel="stylesheet" href="./style.css?v=18">
+
+  <!-- 言語切り替え時の初期フェード制御（ちらつき防止） / 언어 전환 시 초기 페이드 제어 (깜빡임 방지) -->
+  <script>
+    if (sessionStorage.getItem('enn_lang_transition') === '1') {
+      document.documentElement.classList.add('is-lang-entering');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- スクロール追従ミニマル固定ヘッダー / 스크롤 시 나타나는 미니멀 고정 상단 바 -->
+  <header class="sticky-nav" id="stickyNav">
+    <a href="#top" class="sticky-brand">
+      <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn Logo">
+      <span>Sushi &amp; Washoku Enn</span>
+    </a>
+    <nav class="sticky-links" aria-label="Main navigation">
+      <a href="#omoi">Philosophy</a>
+      <a href="#waza">Craftsmanship</a>
+      <a href="#menu">Menu</a>
+      <a href="#journal">Archive</a>
+      <a href="#info">Information</a>
+      <a href="#reserve" class="nav-reserve-pill" data-open-reserve>Reservation</a>
+      <a href="index.html" class="lang-switch" lang="ja">日本語</a>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span></span><span></span>
+    </button>
+    <!-- スクロール進捗ヘアライン / 스크롤 진행도 헤어라인 -->
+    <div class="nav-scroll-progress" id="navScrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- モバイル全画面ドロワー / 모바일 전체화면 드로어 -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+    <nav class="drawer-links" aria-label="Mobile navigation">
+      <a href="#omoi" class="drawer-link">Philosophy</a>
+      <a href="#waza" class="drawer-link">Craftsmanship</a>
+      <a href="#menu" class="drawer-link">Menu</a>
+      <a href="#journal" class="drawer-link">Archive</a>
+      <a href="#info" class="drawer-link">Information</a>
+      <a href="#reserve" class="drawer-link" data-open-reserve>Reservation</a>
+      <a href="index.html" class="drawer-lang" lang="ja">日本語で見る</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- [1] フルスクリーン・縁（えん）の絹糸ヒーロー（5種の糸演出ループ）
+         [1] 풀스크린 인연(縁) 비단실 히어로 (5가지 실 연출 순환) -->
+    <section id="top" class="editorial-hero">
+      <div class="hero-thread-stage" id="heroThreadStage" aria-hidden="true">
+        <svg class="hero-thread-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <!-- 演出1：斜め交差（出会い） / 연출 1: 대각선 교차 (만남) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M -40,740 C 360,695 690,565 1040,445 C 1260,370 1445,320 1650,275"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M -40,290 C 390,335 720,400 1040,455 C 1270,495 1455,545 1650,615"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,304 C 395,349 722,412 1040,464 C 1268,504 1452,554 1650,626"/>
+          </g>
+
+          <!-- 演出2：寄り添う双糸（調和） / 연출 2: 나란히 흐르는 쌍실 (조화) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-gold line-1" pathLength="100"
+              d="M -40,560 C 340,545 680,495 1020,395 C 1255,326 1440,248 1650,185"/>
+            <path class="thread-line is-crimson line-2" pathLength="100"
+              d="M -40,592 C 350,572 695,512 1028,408 C 1262,336 1448,266 1650,210"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,576 C 345,558 688,504 1024,401 C 1258,331 1444,257 1650,198"/>
+          </g>
+
+          <!-- 演出3：逆方向からの交わり（一期一会） / 연출 3: 양방향 수렴 교차 (일기일회) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M 1650,195 C 1320,275 1090,395 860,515 C 585,658 290,715 -40,765"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M 1650,695 C 1325,630 1070,535 840,445 C 565,338 280,265 -40,215"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M 1650,708 C 1322,642 1068,546 838,456 C 562,349 278,278 -40,228"/>
+          </g>
+
+          <!-- 演出4：静謐な水平張力（間） / 연출 4: 정숙한 수평 장력선 (여백의 미) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-gold line-1" pathLength="100"
+              d="M -40,468 C 380,455 760,432 1120,448 C 1340,458 1500,450 1650,436"/>
+            <path class="thread-line is-crimson line-2" pathLength="100"
+              d="M 1650,492 C 1340,478 1090,454 780,462 C 460,470 210,498 -40,518"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,480 C 385,468 765,445 1122,460 C 1342,470 1502,462 1650,448"/>
+          </g>
+
+          <!-- 演出5：弧を描く結び（人結） / 연출 5: 우아한 아치 교차 (인연의 매듭) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M -40,685 C 290,520 620,310 980,325 C 1245,336 1445,465 1650,610"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M 1650,245 C 1355,390 1070,565 740,555 C 455,546 210,430 -40,320"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,698 C 294,534 624,324 982,338 C 1248,350 1446,478 1650,624"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 右上縦型ミニマルナビゲーション / 우측 상단 세로형 미니멀 내비게이션 -->
+      <nav class="hero-side-nav" aria-label="Hero navigation">
+        <div class="side-nav-group">
+          <a href="#omoi">Philosophy</a>
+          <a href="#waza">Craftsmanship</a>
+          <a href="#menu">Menu</a>
+          <a href="#journal">Archive</a>
+          <a href="#info">Information</a>
+          <a href="#reserve" data-open-reserve>Reservation</a>
+        </div>
+        <div class="side-nav-divider"></div>
+        <div class="side-nav-group sub">
+          <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer">Hitosara Booking</a>
+          <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer">Ikyu Booking</a>
+          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </nav>
+
+      <!-- 左中央ブランドタイポグラフィ / 좌측 중앙 브랜드 타이포그래피 -->
+      <div class="hero-brand-cluster">
+        <div class="hero-logo-mark">
+          <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn Logo">
+        </div>
+        <h1 class="hero-main-name">Sushi &amp; Washoku Enn</h1>
+        <p class="hero-en-sub">SUSHITOWASHOKU ENN — SENDAI</p>
+        <p class="hero-tagline">
+          Limited to 4 parties per evening.<br>
+          Once-in-a-lifetime Edomae sushi crafted right before your eyes.
+        </p>
+      </div>
+
+      <!-- 下部中央スクロール案内（装飾表示のみ） / 하단 중앙 스크롤 안내 (순수 시각 안내) -->
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+
+      <!-- 右下言語切り替え（日本語ページへ） / 우측 하단 언어 전환 (일본어 페이지로 보기) -->
+      <a href="index.html" class="hero-lang-switch" lang="ja" aria-label="日本語で見る">
+        <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6"/>
+          <path d="m4 14 6-6 2-3"/>
+          <path d="M2 5h12"/>
+          <path d="M7 2h1"/>
+          <path d="m22 22-5-10-5 10"/>
+          <path d="M14 18h6"/>
+        </svg>
+        <span>日本語で見る</span>
+      </a>
+    </section>
+
+    <!-- [2] 想い（フィロソフィー）：非対称ナラティブ / [2] Philosophy: 비대칭 내러티브 -->
+    <section id="omoi" class="editorial-section">
+      <div class="editorial-container">
+        <div class="asymmetric-grid-omoi">
+          <div class="omoi-sticky-head reveal">
+            <span class="chapter-num">01 — PHILOSOPHY</span>
+            <h2 class="chapter-title">Philosophy</h2>
+            <p class="chapter-vertical-accent" lang="ja" aria-hidden="true">一期一会の美味を結ぶ</p>
+          </div>
+
+          <div class="omoi-content-col reveal delay-1">
+            <h3 class="editorial-lead">
+              "Flavors found only here, in this moment."<br>
+              An intimate hideaway uniting once-in-a-lifetime culinary encounters.
+            </h3>
+
+            <div class="editorial-paragraphs">
+              <p>
+                Located in Ichibancho, Sendai, Sushi &amp; Washoku Enn offers an original style of Japanese cuisine rooted in traditional Edomae sushi.
+              </p>
+              <p>
+                We carefully pair both aged and fresh seafood—meticulously prepared to draw out peak umami—with shari crafted from locally grown Miyagi Sasanishiki rice, balanced in acidity and richness to complement every piece.
+              </p>
+              <p>
+                From seasonal small plates, appetizers, and grilled delicacies to the climax of ten signature nigiri pieces—each course is orchestrated in rhythm and depth for a deeply fulfilling dining experience.
+              </p>
+              <p>
+                Designed in serene Japanese tranquility for unhurried conversation, we dedicate our honed skills and heartfelt hospitality exclusively to just four parties each evening.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- シネマティック・ブリッジバナー（固定窓パララックス） / 시네마틱 브릿지 배너 (고정 배경 창문 패럴랙스) -->
+    <div class="cinematic-divider">
+      <img src="./img/enn4.jpg" alt="Serene interior atmosphere of Enn">
+      <div class="divider-overlay">
+        <p class="divider-quote reveal">The Luxury of Only Four Parties a Day.</p>
+      </div>
+    </div>
+
+    <!-- [3] 技とおもてなし：交互エディトリアルレイアウト / [3] Craftsmanship: 교차 화보 레이아웃 -->
+    <section id="waza" class="editorial-section">
+      <div class="editorial-container">
+        <div class="section-header-left reveal">
+          <span class="chapter-num">02 — CRAFTSMANSHIP &amp; HOSPITALITY</span>
+          <h2 class="chapter-title">Craftsmanship &amp; Hospitality</h2>
+          <p class="chapter-intro">
+            At Enn, we welcome no more than four parties each evening.<br>
+            Discerning the ideal aging and preparation for every fish, our head chef personally steps up to your table to craft each piece at its peak moment.
+          </p>
+        </div>
+
+        <!-- 記事1：左大型写真・右テキスト / 기사 1: 좌측 대형 사진 · 우측 텍스트 -->
+        <article class="staggered-feature reveal">
+          <div class="feature-media">
+            <img src="./img/enn5.jpg" alt="Traditional Edomae Preparation and Aged Seafood">
+          </div>
+          <span class="feature-index">I. EDOMAE TECHNIQUE</span>
+          <div class="feature-main">
+            <h3 class="feature-title">Traditional Edomae Preparation</h3>
+            <p class="feature-desc">
+              Carefully selected seasonal fish undergo meticulous Edomae preparation to unlock their purest natural umami. Savor the harmony of aged delicacies, red-vinegar seasoned shari, and the finest bounty of the four seasons.
+            </p>
+            <ul class="feature-specs">
+              <li><span>Technique</span><strong>Traditional Edomae Curing &amp; Aging</strong></li>
+              <li><span>Shari Rice</span><strong>Miyagi Sasanishiki (Red Vinegar Blend)</strong></li>
+              <li><span>Nigiri</span><strong>10 Signature Pieces in Course</strong></li>
+            </ul>
+          </div>
+          <p class="feature-note">* Selection of fish varies daily depending on market availability.</p>
+        </article>
+
+        <!-- 記事2：右大型写真・左テキスト（反転配置） / 기사 2: 우측 대형 사진 · 좌측 텍스트 (반전 배치) -->
+        <article class="staggered-feature is-reversed reveal">
+          <div class="feature-media">
+            <img src="./img/enn1.jpg" alt="Live Table-side Nigiri Performance">
+          </div>
+          <span class="feature-index">II. LIVE TABLE-SIDE PERFORMANCE</span>
+          <div class="feature-main">
+            <h3 class="feature-title">Crafted Right Before Your Eyes</h3>
+            <p class="feature-desc">
+              Stepping beyond the traditional counter, our chef comes directly to your table to hand-press each piece of sushi right before you. Experiencing the artisan's graceful movements and fresh aroma up close creates an intimate performance reserved solely for four parties a night.
+            </p>
+            <ul class="feature-specs">
+              <li><span>Experience</span><strong>Live Table-side Nigiri by Head Chef</strong></li>
+              <li><span>Seating</span><strong>Reservation Only · 4 Parties / Day</strong></li>
+            </ul>
+          </div>
+          <p class="feature-note">* Tailored for business dinners, anniversaries, and special occasions.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- [4] お品書き（メニュー） / [4] Menu -->
+    <section id="menu" class="editorial-section menu-editorial">
+      <div class="editorial-container narrow">
+        <div class="section-header-center reveal">
+          <span class="chapter-num">03 — OMAKASE MENU</span>
+          <h2 class="chapter-title">Menu</h2>
+          <p class="chapter-sub">Savor Curated Seasonal Delicacies</p>
+        </div>
+
+        <div class="editorial-course-list">
+          <div class="ed-course-card reveal">
+            <div class="ed-course-top">
+              <h3 class="course-name">Omakase "<span class="course-highlight">Nagomi</span>" Course</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥11,000</div>
+            </div>
+            <p class="ed-course-items">Starter · Seasonal Appetizers · Seasonal Delicacy · 10 Edomae Sushi Pieces · Soup · Dessert</p>
+            <p class="ed-course-note">* Our signature introductory course centered around 10 traditional Edomae nigiri pieces and balanced seasonal dishes.</p>
+          </div>
+
+          <div class="ed-course-card reveal delay-1">
+            <div class="ed-course-top">
+              <h3 class="course-name">Omakase "<span class="course-highlight">Musubi</span>" Course</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥22,000</div>
+            </div>
+            <p class="ed-course-items">Starter · Seasonal Appetizers · Sashimi · Seasonal Specialties (Grilled &amp; Meat Dishes) · 10 Premium Edomae Sushi Pieces · Soup · Dessert</p>
+            <p class="ed-course-note">* Our flagship course weaving together seasonal sashimi, curated hot dishes, and refined Edomae craftsmanship.</p>
+          </div>
+
+          <div class="ed-course-card reveal delay-2">
+            <div class="ed-course-top">
+              <h3 class="course-name">Omakase "<span class="course-highlight">Kiwami</span>" Course</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥33,000</div>
+            </div>
+            <p class="ed-course-items">Starter · Sea Urchin &amp; Botan Shrimp Appetizer · Caviar Dish · Grilled Ise Lobster · Sendai Beef Dish · 12 Ultimate Edomae Sushi Pieces · Dessert</p>
+            <p class="ed-course-note">* Our pinnacle course crafted with the finest luxury ingredients and 12 supreme nigiri pieces. (Reservation required 3 days in advance)</p>
+          </div>
+        </div>
+
+        <div class="menu-footnotes reveal">
+          <p>* All prices include tax.</p>
+          <p>* Course contents vary daily according to the season and freshest market catch.</p>
+          <p>* Please inform us of any food allergies or dietary restrictions when booking.</p>
+          <p>* Selected local sake and fine wines are presented at your table on the day of your visit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [5] 季節の記録（Instagramギャラリー） / [5] Seasonal Archive (인스타그램 스타일 6장 그리드) -->
+    <section id="journal" class="editorial-section journal-editorial">
+      <div class="editorial-container">
+        <div class="section-header-left journal-header reveal">
+          <span class="chapter-num">04 — SEASONAL ARCHIVE</span>
+          <h2 class="chapter-title">Daily Preparation &amp; Seasonal Archive</h2>
+          <p class="journal-lead-desc">
+            On our official Instagram, we chronicle once-in-a-day market arrivals—from seasonal Sanriku seafood to curated local sake—along with the changing of the seasons.
+          </p>
+        </div>
+
+        <!-- 3列×3行 9枚グリッド（末尾2枚は追加写真差し替え用プレースホルダー）
+             3열×3행 9장 그리드 (마지막 2장은 추가 사진 확보 시 교체용 임시 배치) -->
+        <div class="journal-photo-grid reveal delay-1">
+          <figure class="journal-grid-item">
+            <img src="./img/enn2.jpg" alt="Meticulously prepared Edomae shrimp nigiri" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn3.jpg" alt="Seasonal fatty tuna nigiri with red vinegar shari" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn5.jpg" alt="Seasonal Edomae nigiri" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn1.jpg" alt="Hand-pressed table-side sushi" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn4.jpg" alt="Tranquil dining space" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn6.jpg" alt="Restaurant entrance at DK Ichibancho Bldg." loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn7.jpg" alt="Intimate wooden dining table seating" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn3.jpg" alt="Aged seasonal Edomae seafood" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn2.jpg" alt="Artisanal signature nigiri" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="journal-bottom-cta reveal">
+          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">
+            Official Instagram (@enn.sendai) <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- [6] 店舗案内（インフォメーション） / [6] Information (매장 안내) -->
+    <section id="info" class="editorial-section">
+      <div class="editorial-container">
+        <div class="section-header-left reveal">
+          <span class="chapter-num">05 — INFORMATION</span>
+          <h2 class="chapter-title">Information</h2>
+        </div>
+
+        <div class="ed-info-grid reveal delay-1">
+          <div class="ed-info-visual">
+            <div class="ed-building-photo">
+              <img src="./img/enn6.jpg" alt="DK Ichibancho Bldg. 1F">
+              <div class="ed-building-caption">
+                <span>LOCATION</span>
+                <strong>DK Ichibancho Bldg. 1F</strong>
+              </div>
+            </div>
+            <div class="ed-tel-box">
+              <span class="tel-label">Phone Reservations &amp; Inquiries</span>
+              <a href="tel:0222658388" class="tel-link">022-265-8388</a>
+              <span class="tel-time">Hours 17:30 – 23:00 (Closed Mondays)</span>
+            </div>
+          </div>
+
+          <div class="ed-info-specs">
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Name</div>
+              <div class="ed-spec-val">Sushi &amp; Washoku Enn</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Address</div>
+              <div class="ed-spec-val">
+                〒980-0811<br>1F DK Ichibancho Bldg., 2-7-9 Ichibancho, Aoba-ku, Sendai, Miyagi
+                <div class="map-link-wrap">
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AE%A8%E3%81%A8%E5%92%8C%E9%A3%9F+%E4%BA%BA%E7%B5%90+%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E4%B8%80%E7%95%AA%E7%94%BA2-7-9+DK%E4%B8%80%E7%95%AA%E7%94%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+                    Open in Google Maps <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Access</div>
+              <div class="ed-spec-val">
+                <span class="access-line"><span class="nowrap">3-min walk</span> from Sendai Subway Tozai Line Aoba-dori Ichibancho Station <span class="nowrap">(South Exit 1)</span></span>
+                <span class="access-line"><span class="nowrap">9-min walk</span> from JR Senseki Line Aoba-dori Station</span>
+              </div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Hours</div>
+              <div class="ed-spec-val">17:30 – 23:00</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Closed</div>
+              <div class="ed-spec-val">Mondays</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Parking</div>
+              <div class="ed-spec-val">None<small>* Coin parking lots are available nearby.</small></div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Private</div>
+              <div class="ed-spec-val">Available<small>* Please inquire directly / Limited to 4 parties per day</small></div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">Card</div>
+              <div class="ed-spec-val">Accepted (VISA, Mastercard, JCB, AMEX)</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">QR Pay</div>
+              <div class="ed-spec-val">Not Accepted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [7] ご予約ゲートウェイ / [7] Reservation (예약 게이트웨이) -->
+    <section id="reserve" class="editorial-section reserve-editorial">
+      <div class="editorial-container narrow">
+        <div class="section-header-center reveal">
+          <span class="chapter-num">06 — RESERVATION</span>
+          <h2 class="chapter-title">Reservations &amp; Inquiries</h2>
+          <p class="chapter-sub">By reservation only — limited to 4 parties each evening.</p>
+        </div>
+
+        <div class="reserve-gateway-grid reveal delay-1">
+          <!-- WEB直接予約モーダル起動カード / WEB 직접 예약 모달 트리거 카드 -->
+          <div class="gateway-card is-primary">
+            <span class="gateway-tag">DIRECT WEB RESERVATION</span>
+            <h3 class="gateway-title">Direct Web Reservation &amp; Inquiry</h3>
+            <p class="gateway-desc">
+              Select your preferred omakase course, date, and time<br>
+              to send a reservation request directly to our restaurant.
+            </p>
+            <button type="button" class="ed-solid-btn" data-open-reserve>
+              Open Reservation Form <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- 提携サイト予約カード / 제휴 사이트 예약 카드 -->
+          <div class="gateway-card">
+            <span class="gateway-tag">PARTNER PLATFORMS</span>
+            <h3 class="gateway-title">Instant Partner Booking</h3>
+            <p class="gateway-desc">
+              For instant confirmation or to redeem membership points,<br>
+              please check availability through our partner platforms.
+            </p>
+            <div class="gateway-partner-links">
+              <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">Book via Hitosara <span aria-hidden="true">→</span></a>
+              <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">Book via Ikyu Restaurant <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- スクロール後に表示される下部フローティング予約カード / 다음 섹션으로 스크롤 시 나타나는 하단 플로팅 예약 카드 -->
+  <a href="#reserve" class="floating-reserve-card" id="floatingReserveCard" data-open-reserve aria-hidden="true" tabindex="-1">
+    <div class="floating-thumb">
+      <img src="./img/enn5.jpg" alt="Omakase Course">
+    </div>
+    <div class="floating-info">
+      <span class="floating-label">LIMITED TO 4 PARTIES / DAY</span>
+      <span class="floating-title">Omakase Course Reservations Open</span>
+    </div>
+    <span class="floating-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <!-- フッター / 푸터 -->
+  <footer class="ed-footer">
+    <div class="editorial-container footer-inner">
+      <div class="footer-brand">
+        <img src="./SVG/キリコLogo.svg" alt="Sushi & Washoku Enn">
+        <div>
+          <strong>Sushi &amp; Washoku Enn</strong>
+          <span>1F DK Ichibancho Bldg., 2-7-9 Ichibancho, Aoba-ku, Sendai, Miyagi</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#omoi">Philosophy</a>
+        <a href="#waza">Craftsmanship</a>
+        <a href="#menu">Menu</a>
+        <a href="#journal">Archive</a>
+        <a href="#info">Information</a>
+        <a href="#reserve" data-open-reserve>Reservation</a>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 SUSHITOWASHOKU ENN. All rights reserved.</div>
+  </footer>
+
+  <!-- ========================================================================
+       予約ポップアップモーダル / 예약 팝업 모달
+       ======================================================================== -->
+  <div class="reserve-modal-backdrop" id="reserveModal" aria-hidden="true">
+    <div class="reserve-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <!-- モーダル固定ヘッダー / 모달 고정 상단 헤더 -->
+      <div class="modal-header">
+        <button type="button" class="modal-close-btn" id="closeReserveModal" aria-label="Close">✕</button>
+        <span class="chapter-num">RESERVATION REQUEST</span>
+        <h2 class="modal-title" id="modalTitle">Web Reservation &amp; Inquiry</h2>
+        <p class="modal-subtitle">As seating is limited to 4 parties per evening, our staff will contact you to confirm your request.</p>
+      </div>
+
+      <!-- モーダルスクロール本体 / 모달 스크롤 본문 -->
+      <div class="modal-body">
+        <form class="ed-form" id="modalReserveForm" novalidate>
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="reserveName">Full Name <span class="req">Required</span></label>
+            <input type="text" id="reserveName" name="customer_name" class="form-input" placeholder="e.g. John Smith" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reservePhone">Phone Number <span class="req">Required</span></label>
+            <input type="tel" id="reservePhone" name="customer_phone" class="form-input" placeholder="090-xxxx-xxxx" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reserveEmail">Email Address <span class="req">Required</span></label>
+          <input type="email" id="reserveEmail" name="customer_email" class="form-input" placeholder="xxxx@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="reserveCourse">Preferred Course <span class="req">Required</span></label>
+            <select id="reserveCourse" name="course" class="form-input form-select" required>
+              <option value="" disabled selected>Please select a course</option>
+              <option value="course_11000">Omakase "Nagomi" Course (¥11,000)</option>
+              <option value="course_22000">Omakase "Musubi" Course (¥22,000)</option>
+              <option value="course_33000">Omakase "Kiwami" Course (¥33,000)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customDatePicker">Reservation Date <span class="req">Required</span></label>
+            <input type="text" id="customDatePicker" name="reserve_date" class="form-input" placeholder="Select a date" readonly required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Number of Guests <span class="req">Required</span></span>
+          <div class="pill-grid-7" role="radiogroup" aria-label="Number of Guests">
+            <label class="pill-item"><input type="radio" name="people_count" value="2 Guests" checked required><span>2</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="3 Guests"><span>3</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="4 Guests"><span>4</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="5 Guests"><span>5</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="6 Guests"><span>6</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="7 Guests"><span>7</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="8 Guests"><span>8</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Reservation Time <span class="req">Required</span></span>
+          <div class="pill-grid-7" id="reserveTimeGroup" role="radiogroup" aria-label="Reservation Time">
+            <label class="pill-item"><input type="radio" name="reserve_time" value="17:30" required><span>17:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="18:00"><span>18:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="18:30"><span>18:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="19:00"><span>19:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="19:30"><span>19:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="20:00"><span>20:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="20:30"><span>20:30</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reserveNotes">Allergies &amp; Special Requests <span class="opt">Optional</span></label>
+          <textarea id="reserveNotes" name="customer_notes" class="form-input form-textarea" rows="3" placeholder="Please let us know of any food allergies, dietary restrictions, or special occasions."></textarea>
+        </div>
+
+        <p class="form-error-msg" id="formErrorMsg" role="alert" aria-live="polite"></p>
+        <button type="submit" class="ed-submit-btn">SEND RESERVATION REQUEST</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 外部JSライブラリ＆メインスクリプト / 외부 JS 라이브러리 & 메인 스크립트 -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="./script.js?v=6"></script>
+</body>
+</html>

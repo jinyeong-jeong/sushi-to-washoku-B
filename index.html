@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鮨と和食 人結 | 仙台・一日四組限定の隠れ家</title>
+
+  <!-- Webフォント / 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- 外部CSSライブラリ / 외부 CSS 라이브러리 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- B案専用スタイルシート / B안 전용 스타일시트 -->
+  <link rel="stylesheet" href="./style.css?v=18">
+
+  <!-- 言語切り替え時の初期フェード制御（ちらつき防止） / 언어 전환 시 초기 페이드 제어 (깜빡임 방지) -->
+  <script>
+    if (sessionStorage.getItem('enn_lang_transition') === '1') {
+      document.documentElement.classList.add('is-lang-entering');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- スクロール追従ミニマル固定ヘッダー / 스크롤 시 나타나는 미니멀 고정 상단 바 -->
+  <header class="sticky-nav" id="stickyNav">
+    <a href="#top" class="sticky-brand">
+      <img src="./SVG/キリコLogo.svg" alt="人結 ロゴ">
+      <span>鮨と和食 人結</span>
+    </a>
+    <nav class="sticky-links" aria-label="メインナビゲーション">
+      <a href="#omoi">想い</a>
+      <a href="#waza">技とおもてなし</a>
+      <a href="#menu">お品書き</a>
+      <a href="#journal">季節の記録</a>
+      <a href="#info">店舗案内</a>
+      <a href="#reserve" class="nav-reserve-pill" data-open-reserve>ご予約</a>
+      <a href="index-en.html" class="lang-switch" lang="en">English</a>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileDrawer">
+      <span></span><span></span>
+    </button>
+    <!-- スクロール進捗ヘアライン / 스크롤 진행도 헤어라인 -->
+    <div class="nav-scroll-progress" id="navScrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- モバイル全画面ドロワー / 모바일 전체화면 드로어 -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="メニューを閉じる">✕</button>
+    <nav class="drawer-links" aria-label="モバイルナビゲーション">
+      <a href="#omoi" class="drawer-link">想い</a>
+      <a href="#waza" class="drawer-link">技とおもてなし</a>
+      <a href="#menu" class="drawer-link">お品書き</a>
+      <a href="#journal" class="drawer-link">季節の記録</a>
+      <a href="#info" class="drawer-link">店舗案内</a>
+      <a href="#reserve" class="drawer-link" data-open-reserve>ご予約</a>
+      <a href="index-en.html" class="drawer-lang" lang="en">View in English</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- [1] フルスクリーン・縁（えん）の絹糸ヒーロー（5種の糸演出ループ）
+         [1] 풀스크린 인연(縁) 비단실 히어로 (5가지 실 연출 순환) -->
+    <section id="top" class="editorial-hero">
+      <div class="hero-thread-stage" id="heroThreadStage" aria-hidden="true">
+        <svg class="hero-thread-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <!-- 演出1：斜め交差（出会い） / 연출 1: 대각선 교차 (만남) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M -40,740 C 360,695 690,565 1040,445 C 1260,370 1445,320 1650,275"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M -40,290 C 390,335 720,400 1040,455 C 1270,495 1455,545 1650,615"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,304 C 395,349 722,412 1040,464 C 1268,504 1452,554 1650,626"/>
+          </g>
+
+          <!-- 演出2：寄り添う双糸（調和） / 연출 2: 나란히 흐르는 쌍실 (조화) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-gold line-1" pathLength="100"
+              d="M -40,560 C 340,545 680,495 1020,395 C 1255,326 1440,248 1650,185"/>
+            <path class="thread-line is-crimson line-2" pathLength="100"
+              d="M -40,592 C 350,572 695,512 1028,408 C 1262,336 1448,266 1650,210"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,576 C 345,558 688,504 1024,401 C 1258,331 1444,257 1650,198"/>
+          </g>
+
+          <!-- 演出3：逆方向からの交わり（一期一会） / 연출 3: 양방향 수렴 교차 (일기일회) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M 1650,195 C 1320,275 1090,395 860,515 C 585,658 290,715 -40,765"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M 1650,695 C 1325,630 1070,535 840,445 C 565,338 280,265 -40,215"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M 1650,708 C 1322,642 1068,546 838,456 C 562,349 278,278 -40,228"/>
+          </g>
+
+          <!-- 演出4：静謐な水平張力（間） / 연출 4: 정숙한 수평 장력선 (여백의 미) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-gold line-1" pathLength="100"
+              d="M -40,468 C 380,455 760,432 1120,448 C 1340,458 1500,450 1650,436"/>
+            <path class="thread-line is-crimson line-2" pathLength="100"
+              d="M 1650,492 C 1340,478 1090,454 780,462 C 460,470 210,498 -40,518"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,480 C 385,468 765,445 1122,460 C 1342,470 1502,462 1650,448"/>
+          </g>
+
+          <!-- 演出5：弧を描く結び（人結） / 연출 5: 우아한 아치 교차 (인연의 매듭) -->
+          <g class="hero-thread-scene">
+            <path class="thread-line is-crimson line-1" pathLength="100"
+              d="M -40,685 C 290,520 620,310 980,325 C 1245,336 1445,465 1650,610"/>
+            <path class="thread-line is-gold line-2" pathLength="100"
+              d="M 1650,245 C 1355,390 1070,565 740,555 C 455,546 210,430 -40,320"/>
+            <path class="thread-line is-hair line-3" pathLength="100"
+              d="M -40,698 C 294,534 624,324 982,338 C 1248,350 1446,478 1650,624"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 右上縦型ミニマルナビゲーション / 우측 상단 세로형 미니멀 내비게이션 -->
+      <nav class="hero-side-nav" aria-label="ヒーローナビゲーション">
+        <div class="side-nav-group">
+          <a href="#omoi">想い</a>
+          <a href="#waza">技とおもてなし</a>
+          <a href="#menu">お品書き</a>
+          <a href="#journal">季節の記録</a>
+          <a href="#info">店舗案内</a>
+          <a href="#reserve" data-open-reserve>ご予約</a>
+        </div>
+        <div class="side-nav-divider"></div>
+        <div class="side-nav-group sub">
+          <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer">ヒトサラ予約</a>
+          <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer">一休予約</a>
+          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </nav>
+
+      <!-- 左中央ブランドタイポグラフィ / 좌측 중앙 브랜드 타이포그래피 -->
+      <div class="hero-brand-cluster">
+        <div class="hero-logo-mark">
+          <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結 ロゴ">
+        </div>
+        <h1 class="hero-main-name">鮨と和食 人結</h1>
+        <p class="hero-en-sub">SUSHITOWASHOKU ENN — SENDAI</p>
+        <p class="hero-tagline">
+          一日四組様限定。<br>
+          目の前で結ぶ、一期一会の江戸前鮨。
+        </p>
+      </div>
+
+      <!-- 下部中央スクロール案内（装飾表示のみ） / 하단 중앙 스크롤 안내 (순수 시각 안내) -->
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+
+      <!-- 右下言語切り替え（英語ページへ） / 우측 하단 언어 전환 (영문 페이지로 보기) -->
+      <a href="index-en.html" class="hero-lang-switch" lang="en" aria-label="View in English">
+        <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m5 8 6 6"/>
+          <path d="m4 14 6-6 2-3"/>
+          <path d="M2 5h12"/>
+          <path d="M7 2h1"/>
+          <path d="m22 22-5-10-5 10"/>
+          <path d="M14 18h6"/>
+        </svg>
+        <span>View in English</span>
+      </a>
+    </section>
+
+    <!-- [2] 想い（フィロソフィー）：非対称ナラティブ / [2] 想い (Philosophy): 비대칭 내러티브 -->
+    <section id="omoi" class="editorial-section">
+      <div class="editorial-container">
+        <div class="asymmetric-grid-omoi">
+          <div class="omoi-sticky-head reveal">
+            <span class="chapter-num">01 — PHILOSOPHY</span>
+            <h2 class="chapter-title">想い</h2>
+            <p class="chapter-vertical-accent">一期一会の美味を結ぶ</p>
+          </div>
+
+          <div class="omoi-content-col reveal delay-1">
+            <h3 class="editorial-lead">
+              「この地、この時でしか味わえない」<br>
+              一期一会の美味を結ぶ、大人の隠れ家。
+            </h3>
+
+            <div class="editorial-paragraphs">
+              <p>
+                仙台・一番町の【 鮨と和食 人結（えん）】は、伝統的な江戸前寿司を軸に独自のスタイルで繰り広げる和食の店です。
+              </p>
+              <p>
+                素材の旨味を最大限に引き出す丁寧な仕込みを施した「熟成ネタ」と「新鮮なネタ」、そして鮨に合うよう酸味とコクを追求した地元・宮城のササニシキによるシャリを絶妙に使い分けた握りをご提供いたします。
+              </p>
+              <p>
+                旬の小鉢や前菜、焼き物、そしてクライマックスを迎える鮨十貫へ——。<br>
+                提供の緩急と濃淡まで計算し尽くされたコースは、心満ちる食体験を叶えます。
+              </p>
+              <p>
+                静寂に包まれた和の客席設計で、会話をゆったりと楽しむ夜にふさわしい空間。<br>
+                一日四組のお客様のためだけに研ぎ澄まされた技と心で、特別なひとときをお届けいたします。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- シネマティック・ブリッジバナー（固定窓パララックス） / 시네마틱 브릿지 배너 (고정 배경 창문 패럴랙스) -->
+    <div class="cinematic-divider">
+      <img src="./img/enn4.jpg" alt="人結 空間の静寂">
+      <div class="divider-overlay">
+        <p class="divider-quote reveal">一日四組という、贅沢。</p>
+      </div>
+    </div>
+
+    <!-- [3] 技とおもてなし：交互エディトリアルレイアウト / [3] 技とおもてなし (Craftsmanship): 교차 화보 레이아웃 -->
+    <section id="waza" class="editorial-section">
+      <div class="editorial-container">
+        <div class="section-header-left reveal">
+          <span class="chapter-num">02 — CRAFTSMANSHIP &amp; HOSPITALITY</span>
+          <h2 class="chapter-title">技とおもてなし</h2>
+          <p class="chapter-intro">
+            人結が一日にお迎えするのは、わずか四組のお客様だけ。<br>
+            魚ごとに適した熟成と丁寧な仕込みを見極め、店主自らがテーブルの目の前に立ち、最良の瞬間に一貫を握ります。
+          </p>
+        </div>
+
+        <!-- 記事1：左大型写真・右テキスト / 기사 1: 좌측 대형 사진 · 우측 텍스트 -->
+        <article class="staggered-feature reveal">
+          <div class="feature-media">
+            <img src="./img/enn5.jpg" alt="江戸前 技仕立て">
+          </div>
+          <span class="feature-index">I. EDOMAE TECHNIQUE</span>
+          <div class="feature-main">
+            <h3 class="feature-title">江戸前 <ruby>技<rt>わざ</rt></ruby>仕立て</h3>
+            <p class="feature-desc">
+              厳選された旬の鮮魚に丁寧な仕込みを施し、素材本来の旨味を最大限に引き出した特別な握り。赤酢のコクが香る舎利と熟成の妙、四季折々の海の幸をお愉しみください。
+            </p>
+            <ul class="feature-specs">
+              <li><span>技法</span><strong>伝統の江戸前仕立て・熟成</strong></li>
+              <li><span>舎利米</span><strong>宮城県産ササニシキ（赤酢仕立て）</strong></li>
+              <li><span>握り</span><strong>コース内 鮨十貫</strong></li>
+            </ul>
+          </div>
+          <p class="feature-note">※仕入れ状況により、ネタの内容が日々異なります。</p>
+        </article>
+
+        <!-- 記事2：右大型写真・左テキスト（反転配置） / 기사 2: 우측 대형 사진 · 좌측 텍스트 (반전 배치) -->
+        <article class="staggered-feature is-reversed reveal">
+          <div class="feature-media">
+            <img src="./img/enn1.jpg" alt="目の前で握る、至福の歓び">
+          </div>
+          <span class="feature-index">II. LIVE TABLE-SIDE PERFORMANCE</span>
+          <div class="feature-main">
+            <h3 class="feature-title">目の前で握る、至福の歓び</h3>
+            <p class="feature-desc">
+              カウンターの枠を越え、店主自らがテーブル席へ出向き、お客様の目の前で一貫ずつ心を込めて握る独自のスタイル。職人の華麗な所作と握りたての香りを間近で味わう臨場感あふれる演出は、一日四組のお客様のためだけに紡がれる特別なおもてなしです。
+            </p>
+            <ul class="feature-specs">
+              <li><span>演出</span><strong>テーブル席での実演握り（店主直演）</strong></li>
+              <li><span>客席設計</span><strong>完全予約制・一日四組様限定</strong></li>
+            </ul>
+          </div>
+          <p class="feature-note">※ご会食や記念日など、特別なひとときに寄り添います。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- [4] お品書き（メニュー） / [4] お品書き (메뉴) -->
+    <section id="menu" class="editorial-section menu-editorial">
+      <div class="editorial-container narrow">
+        <div class="section-header-center reveal">
+          <span class="chapter-num">03 — OMAKASE MENU</span>
+          <h2 class="chapter-title">お品書き</h2>
+          <p class="chapter-sub">厳選した旬の味覚を愉しむ おまかせコース</p>
+        </div>
+
+        <div class="editorial-course-list">
+          <div class="ed-course-card reveal">
+            <div class="ed-course-top">
+              <h3 class="course-name">おまかせ「<span class="course-highlight"><ruby>和<rt>なごみ</rt></ruby></span>」コース</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥11,000</div>
+            </div>
+            <p class="ed-course-items">先付 ・ 前菜 ・ 季節の逸品 ・ 江戸前仕立て鮨十貫 ・ 留椀 ・ 甘味</p>
+            <p class="ed-course-note">※伝統の江戸前鮨十貫を中心に、旬の食材を使ったお料理をバランスよくお愉しみいただける基本のコースです。</p>
+          </div>
+
+          <div class="ed-course-card reveal delay-1">
+            <div class="ed-course-top">
+              <h3 class="course-name">おまかせ「<span class="course-highlight"><ruby>結<rt>むすび</rt></ruby></span>」コース</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥22,000</div>
+            </div>
+            <p class="ed-course-items">先付 ・ 前菜 ・ お造り ・ 季節の逸品（焼き物・肉料理など） ・ 江戸前仕立て極み鮨十貫 ・ 留椀 ・ 甘味</p>
+            <p class="ed-course-note">※旬の鮮魚のお造りや厳選食材の逸品料理を織り交ぜ、人結の技と季節の味覚を存分に味わう代表コースです。</p>
+          </div>
+
+          <div class="ed-course-card reveal delay-2">
+            <div class="ed-course-top">
+              <h3 class="course-name">おまかせ「<span class="course-highlight"><ruby>極<rt>きわみ</rt></ruby></span>」コース</h3>
+              <span class="ed-course-line" aria-hidden="true"></span>
+              <div class="ed-course-price">¥33,000</div>
+            </div>
+            <p class="ed-course-items">先付 ・ 雲丹と牡丹海老の前菜 ・ キャビアの一皿 ・ 伊勢海老の焼き物 ・ 仙台牛料理 ・ 江戸前仕立て極上鮨十二貫 ・ 甘味</p>
+            <p class="ed-course-note">※最高級食材を惜しみなく使用し、鮨十二貫へと昇華させた特別な日のための最上位コースです。（3日前迄の要予約）</p>
+          </div>
+        </div>
+
+        <div class="menu-footnotes reveal">
+          <p>※ 表示価格は全て税込価格でございます。</p>
+          <p>※ 季節やその日の仕入れ状況により、お料理の内容が日々異なります。</p>
+          <p>※ アレルギーやお苦手な食材がございましたら、ご予約時にお申し付けください。</p>
+          <p>※ 厳選された地酒・ワインなどのお飲み物は当日お席にてご案内いたします。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [5] 季節の記録（Instagramギャラリー） / [5] 季節の記録 (인스타그램 스타일 6장 그리드) -->
+    <section id="journal" class="editorial-section journal-editorial">
+      <div class="editorial-container">
+        <div class="section-header-left journal-header reveal">
+          <span class="chapter-num">04 — SEASONAL ARCHIVE</span>
+          <h2 class="chapter-title">日々の仕込み・季節の記録</h2>
+          <p class="journal-lead-desc">
+            三陸の旬魚や厳選した地酒など、その日限りの仕入れと季節の移ろいを公式Instagramにて綴っております。
+          </p>
+        </div>
+
+        <!-- 3列×3行 9枚グリッド（末尾2枚は追加写真差し替え用プレースホルダー）
+             3열×3행 9장 그리드 (마지막 2장은 추가 사진 확보 시 교체용 임시 배치) -->
+        <div class="journal-photo-grid reveal delay-1">
+          <figure class="journal-grid-item">
+            <img src="./img/enn2.jpg" alt="丁寧な仕込みを施した海老の握り" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn3.jpg" alt="赤酢舎利と旬の本鮪の握り" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn5.jpg" alt="旬の江戸前握り" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn1.jpg" alt="目の前で握る一貫" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn4.jpg" alt="静寂の和空間" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn6.jpg" alt="店舗外観・エントランス" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn7.jpg" alt="温もりあるテーブル客席" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn3.jpg" alt="季節の熟成ネタ" loading="lazy">
+          </figure>
+          <figure class="journal-grid-item">
+            <img src="./img/enn2.jpg" alt="職人技が光る一貫" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="journal-bottom-cta reveal">
+          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">
+            公式Instagram（@enn.sendai） <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- [6] 店舗案内（インフォメーション） / [6] 店舗案内 (매장 안내) -->
+    <section id="info" class="editorial-section">
+      <div class="editorial-container">
+        <div class="section-header-left reveal">
+          <span class="chapter-num">05 — INFORMATION</span>
+          <h2 class="chapter-title">店舗案内</h2>
+        </div>
+
+        <div class="ed-info-grid reveal delay-1">
+          <div class="ed-info-visual">
+            <div class="ed-building-photo">
+              <img src="./img/enn6.jpg" alt="DK一番町ビル 1F">
+              <div class="ed-building-caption">
+                <span>LOCATION</span>
+                <strong>DK一番町ビル 1F</strong>
+              </div>
+            </div>
+            <div class="ed-tel-box">
+              <span class="tel-label">お電話での御予約・お問い合わせ</span>
+              <a href="tel:0222658388" class="tel-link">022-265-8388</a>
+              <span class="tel-time">営業時間 17:30 〜 23:00（月曜定休）</span>
+            </div>
+          </div>
+
+          <div class="ed-info-specs">
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">店名</div>
+              <div class="ed-spec-val">鮨と和食 人結（えん）</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">住所</div>
+              <div class="ed-spec-val">
+                〒980-0811<br>宮城県仙台市青葉区一番町2-7-9 DK一番町ビル 1F
+                <div class="map-link-wrap">
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AE%A8%E3%81%A8%E5%92%8C%E9%A3%9F+%E4%BA%BA%E7%B5%90+%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E4%B8%80%E7%95%AA%E7%94%BA2-7-9+DK%E4%B8%80%E7%95%AA%E7%94%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+                    Googleマップで見る <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">アクセス</div>
+              <div class="ed-spec-val">
+                <span class="access-line">仙台市営地下鉄東西線「青葉通一番町駅」<span class="nowrap">南1口より徒歩3分</span></span>
+                <span class="access-line">JR仙石線「あおば通駅」<span class="nowrap">徒歩9分</span></span>
+              </div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">営業時間</div>
+              <div class="ed-spec-val">17:30 〜 23:00</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">定休日</div>
+              <div class="ed-spec-val">月曜日</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">駐車場</div>
+              <div class="ed-spec-val">無し<small>※近隣にコインパーキングがございます。</small></div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">貸切</div>
+              <div class="ed-spec-val">可<small>※詳しくは店舗へご相談ください / 1日4組限定</small></div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">カード</div>
+              <div class="ed-spec-val">可（VISA, Master, JCB, AMEX）</div>
+            </div>
+            <div class="ed-spec-row">
+              <div class="ed-spec-key">QR決済</div>
+              <div class="ed-spec-val">不可</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [7] ご予約ゲートウェイ / [7] ご予約 (예약 게이트웨이) -->
+    <section id="reserve" class="editorial-section reserve-editorial">
+      <div class="editorial-container narrow">
+        <div class="section-header-center reveal">
+          <span class="chapter-num">06 — RESERVATION</span>
+          <h2 class="chapter-title">ご予約・お問い合わせ</h2>
+          <p class="chapter-sub">一日四組様限定・完全予約制にて承っております。</p>
+        </div>
+
+        <div class="reserve-gateway-grid reveal delay-1">
+          <!-- WEB直接予約モーダル起動カード / WEB 직접 예약 모달 트리거 카드 -->
+          <div class="gateway-card is-primary">
+            <span class="gateway-tag">DIRECT WEB RESERVATION</span>
+            <h3 class="gateway-title">WEB直接ご予約・お問い合わせ</h3>
+            <p class="gateway-desc">
+              おまかせコース・ご希望日時を選択し、<br>
+              店舗へ直接ご予約リクエストをお送りいただけます。
+            </p>
+            <button type="button" class="ed-solid-btn" data-open-reserve>
+              WEB予約フォームを開く <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <!-- 提携サイト予約カード / 제휴 사이트 예약 카드 -->
+          <div class="gateway-card">
+            <span class="gateway-tag">PARTNER PLATFORMS</span>
+            <h3 class="gateway-title">提携サイトでの即時予約</h3>
+            <p class="gateway-desc">
+              ポイントのご利用や即時確定をご希望のお客様は、<br>
+              下記提携サイトより空席をご確認いただけます。
+            </p>
+            <div class="gateway-partner-links">
+              <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">ヒトサラで予約 <span aria-hidden="true">→</span></a>
+              <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">一休レストランで予約 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- スクロール後に表示される下部フローティング予約カード / 다음 섹션으로 스크롤 시 나타나는 하단 플로팅 예약 카드 -->
+  <a href="#reserve" class="floating-reserve-card" id="floatingReserveCard" data-open-reserve aria-hidden="true" tabindex="-1">
+    <div class="floating-thumb">
+      <img src="./img/enn5.jpg" alt="おまかせコース">
+    </div>
+    <div class="floating-info">
+      <span class="floating-label">LIMITED TO 4 PARTIES / DAY</span>
+      <span class="floating-title">おまかせコース ご予約受付中</span>
+    </div>
+    <span class="floating-arrow" aria-hidden="true">→</span>
+  </a>
+
+  <!-- フッター / 푸터 -->
+  <footer class="ed-footer">
+    <div class="editorial-container footer-inner">
+      <div class="footer-brand">
+        <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結">
+        <div>
+          <strong>鮨と和食 人結</strong>
+          <span>宮城県仙台市青葉区一番町2-7-9 DK一番町ビル&nbsp;1F</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#omoi">想い</a>
+        <a href="#waza">技とおもてなし</a>
+        <a href="#menu">お品書き</a>
+        <a href="#journal">季節の記録</a>
+        <a href="#info">店舗案内</a>
+        <a href="#reserve" data-open-reserve>ご予約</a>
+      </div>
+
+      <div class="footer-social">
+        <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 SUSHITOWASHOKU ENN. All rights reserved.</div>
+  </footer>
+
+  <!-- ========================================================================
+       予約ポップアップモーダル / 예약 팝업 모달
+       ======================================================================== -->
+  <div class="reserve-modal-backdrop" id="reserveModal" aria-hidden="true">
+    <div class="reserve-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <!-- モーダル固定ヘッダー / 모달 고정 상단 헤더 -->
+      <div class="modal-header">
+        <button type="button" class="modal-close-btn" id="closeReserveModal" aria-label="閉じる">✕</button>
+        <span class="chapter-num">RESERVATION REQUEST</span>
+        <h2 class="modal-title" id="modalTitle">WEBご予約・お問い合わせ</h2>
+        <p class="modal-subtitle">一日四組様限定のため、内容確認後に店舗より折り返しご連絡いたします。</p>
+      </div>
+
+      <!-- モーダルスクロール本体 / 모달 스크롤 본문 -->
+      <div class="modal-body">
+        <form class="ed-form" id="modalReserveForm" novalidate>
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="reserveName">お名前 <span class="req">必須</span></label>
+            <input type="text" id="reserveName" name="customer_name" class="form-input" placeholder="例）サンプル 太郎" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reservePhone">お電話番号 <span class="req">必須</span></label>
+            <input type="tel" id="reservePhone" name="customer_phone" class="form-input" placeholder="090-xxxx-xxxx" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reserveEmail">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="reserveEmail" name="customer_email" class="form-input" placeholder="xxxx@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label class="form-label" for="reserveCourse">ご希望のコース <span class="req">必須</span></label>
+            <select id="reserveCourse" name="course" class="form-input form-select" required>
+              <option value="" disabled selected>コースをお選びください</option>
+              <option value="course_11000">おまかせ「和（なごみ）」コース（¥11,000）</option>
+              <option value="course_22000">おまかせ「結（むすび）」コース（¥22,000）</option>
+              <option value="course_33000">おまかせ「極（きわみ）」コース（¥33,000）</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customDatePicker">予約日 <span class="req">必須</span></label>
+            <input type="text" id="customDatePicker" name="reserve_date" class="form-input" placeholder="日付を選択してください" readonly required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">人数 <span class="req">必須</span></span>
+          <div class="pill-grid-7" role="radiogroup" aria-label="人数">
+            <label class="pill-item"><input type="radio" name="people_count" value="2名" checked required><span>2名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="3名"><span>3名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="4名"><span>4名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="5名"><span>5名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="6名"><span>6名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="7名"><span>7名</span></label>
+            <label class="pill-item"><input type="radio" name="people_count" value="8名"><span>8名</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">予約時間 <span class="req">必須</span></span>
+          <div class="pill-grid-7" id="reserveTimeGroup" role="radiogroup" aria-label="予約時間">
+            <label class="pill-item"><input type="radio" name="reserve_time" value="17:30" required><span>17:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="18:00"><span>18:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="18:30"><span>18:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="19:00"><span>19:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="19:30"><span>19:30</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="20:00"><span>20:00</span></label>
+            <label class="pill-item"><input type="radio" name="reserve_time" value="20:30"><span>20:30</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reserveNotes">アレルギー・ご要望など <span class="opt">任意</span></label>
+          <textarea id="reserveNotes" name="customer_notes" class="form-input form-textarea" rows="3" placeholder="アレルギーやお苦手な食材、記念日のご利用などがございましたらご記入ください。"></textarea>
+        </div>
+
+        <p class="form-error-msg" id="formErrorMsg" role="alert" aria-live="polite"></p>
+        <button type="submit" class="ed-submit-btn">予約リクエストを送信する</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 外部JSライブラリ＆メインスクリプト / 외부 JS 라이브러리 & 메인 스크립트 -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+  <script src="./script.js?v=6"></script>
+</body>
+</html>
