@@ -52,11 +52,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
 
   <!-- B案専用スタイルシート / B안 전용 스타일시트 -->
-  <link rel="stylesheet" href="./style.css?v=23">
+  <link rel="stylesheet" href="./style.css?v=24">
 
-  <!-- 言語切り替え時の初期フェード制御（ちらつき防止・ストレージ制限環境対応）
-       언어 전환 시 초기 페이드 제어 (깜빡임 방지 · 스토리지 차단 환경 예외 방어) -->
+  <!-- リロード時のスクロール位置復元を<head>段階で無効化＋言語切り替え初期フェード制御
+       새로고침 시 스크롤 위치 복원을 <head> 단계에서 선제 차단 + 언어 전환 초기 페이드 제어 -->
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
     try {
       if (sessionStorage.getItem('enn_lang_transition') === '1') {
         document.documentElement.classList.add('is-lang-entering');
@@ -662,6 +665,6 @@
   <!-- 外部JSライブラリ（バージョン固定）＆メインスクリプト / 외부 JS 라이브러리 (버전 고정) & 메인 스크립트 -->
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ja.js"></script>
-  <script src="./script.js?v=10"></script>
+  <script src="./script.js?v=11"></script>
 </body>
 </html>

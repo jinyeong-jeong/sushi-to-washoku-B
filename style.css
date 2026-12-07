@@ -88,18 +88,21 @@ body::after {
   inset: 0;
   background-color: var(--bg-primary);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   z-index: 9999;
-  transition: opacity 0.65s var(--ease-editorial);
+  transition: opacity 0.65s var(--ease-editorial), visibility 0s linear 0.65s;
 }
 
 html.is-lang-leaving body::after {
   opacity: 1;
-  transition: opacity 0.32s ease;
+  visibility: visible;
+  transition: opacity 0.32s ease, visibility 0s;
 }
 
 html.is-lang-entering body::after {
   opacity: 1;
+  visibility: visible;
   transition: none;
 }
 
@@ -2221,14 +2224,14 @@ html[lang="en"] .ed-outline-btn {
 }
 
 @media screen and (max-width: 960px) {
-  /* モバイル・タブレットではヘッダーを上方向（-100px）まで拡張し、iOSステータスバー背後の透け・浮きを解消
-     모바일·태블릿에서는 헤더 배경을 상단(-100px)까지 확장해 iOS 상태바 뒤 비침과 붕 떠보임 해결 */
+  /* iOS Safariのステータスバー色サンプリングを正しく働かせるため、top: 0・不透明単色(#050505)・transform無しで固定
+     iOS Safari 상단 상태바 색상 샘플링이 정확히 동작하도록 top: 0 · 불투명 단색(#050505) · transform 없이 고정 */
   .sticky-nav {
-    top: -100px;
-    padding: calc(112px + env(safe-area-inset-top, 0px)) 5vw 12px;
-    transform: translateY(0);
+    top: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 5vw 12px;
+    transform: none;
     opacity: 1;
-    background: transparent;
+    background-color: var(--bg-primary);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
@@ -2236,9 +2239,7 @@ html[lang="en"] .ed-outline-btn {
 
   .sticky-nav.is-scrolled,
   .sticky-nav.is-shown {
-    background: rgba(5, 5, 5, 0.90);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background-color: var(--bg-primary);
     border-bottom-color: var(--border-faint);
   }
 

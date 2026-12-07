@@ -2,15 +2,32 @@
  * 鮨と和食 人結（B案）インタラクションスクリプト
  * 鮨と和食 人結 (B안) 인터랙션 스크립트
  */
-// リロード時は常にページ最上部から開始 / 새로고침 시 항상 최상단에서 시작하도록 복원 제어
+// リロード時は常にページ最上部から開始（iOS Safariの遅延復元・残留ハッシュも確実にリセット）
+// 새로고침 시 항상 최상단에서 시작 (iOS Safari의 지연 스크롤 복원·잔류 해시까지 확실히 초기화)
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.location.hash) {
+const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+const isPageReload = navEntry?.type === 'reload';
+if (isPageReload && window.location.hash) {
+  try {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  } catch (_) {}
+}
+
+const forceScrollTopIfNeeded = () => {
+  if (isPageReload || !window.location.hash) {
     window.scrollTo(0, 0);
   }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  forceScrollTopIfNeeded();
+  window.addEventListener('load', () => {
+    forceScrollTopIfNeeded();
+    requestAnimationFrame(forceScrollTopIfNeeded);
+  });
   const isEnglish = document.documentElement.lang === 'en';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
