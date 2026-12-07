@@ -2,7 +2,15 @@
  * 鮨と和食 人結（B案）インタラクションスクリプト
  * 鮨と和食 人結 (B안) 인터랙션 스크립트
  */
+// リロード時は常にページ最上部から開始 / 새로고침 시 항상 최상단에서 시작하도록 복원 제어
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
   const isEnglish = document.documentElement.lang === 'en';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -38,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const passedHero = scrollY > vh * 0.55;
     if (stickyNav) {
       stickyNav.classList.toggle('is-shown', passedHero);
+      stickyNav.classList.toggle('is-scrolled', scrollY > 16);
     }
 
     // ヒーロー通過後にフローティング予約カードを表示（予約セクション到達時は重複を避けて非表示）
@@ -117,6 +126,52 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
+     2-2. アンカーリンクのスムーズスクロール＆遅延画像読み込み後の位置補正
+          앵커 링크 부드러운 스크롤 및 지연 로딩(lazy) 높이 변동 오차 자동 보정
+     ========================================================================== */
+  const getAnchorScrollTop = (targetSection) => {
+    const headerEl =
+      targetSection.querySelector('.section-header-left, .section-header-center, .omoi-sticky-head') ||
+      targetSection;
+    const navHeight = stickyNav ? stickyNav.getBoundingClientRect().height : 0;
+    const offsetMargin = 24;
+    return Math.max(0, window.scrollY + headerEl.getBoundingClientRect().top - navHeight - offsetMargin);
+  };
+
+  let anchorAdjustTimer = null;
+  document.querySelectorAll('a[href^="#"]:not([data-open-reserve])').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+
+      const targetSection = hash === '#top' ? null : document.getElementById(hash.slice(1));
+      if (hash !== '#top' && !targetSection) return;
+
+      e.preventDefault();
+      closeDrawer();
+      clearTimeout(anchorAdjustTimer);
+
+      const behavior = prefersReducedMotion.matches ? 'auto' : 'smooth';
+      if (hash === '#top') {
+        window.scrollTo({ top: 0, behavior });
+        return;
+      }
+
+      const initialTop = getAnchorScrollTop(targetSection);
+      window.scrollTo({ top: initialTop, behavior });
+
+      // loading="lazy" 画像展開による高さズレを600ms後にチェックし25px超なら再補正
+      // loading="lazy" 이미지 로드로 인한 높이 변화를 600ms 후 확인해 25px 초과 시 자동 재보정
+      anchorAdjustTimer = setTimeout(() => {
+        const correctedTop = getAnchorScrollTop(targetSection);
+        if (Math.abs(correctedTop - window.scrollY) > 25) {
+          window.scrollTo({ top: correctedTop, behavior });
+        }
+      }, 600);
+    });
+  });
+
+  /* ==========================================================================
      3. スクロールリビールアニメーション / 스크롤 리빌 애니메이션
      ========================================================================== */
   const revealTargets = document.querySelectorAll('.reveal');
@@ -129,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.05 });
 
       revealTargets.forEach((el) => revealObserver.observe(el));
     } else {

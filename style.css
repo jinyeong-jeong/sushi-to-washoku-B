@@ -1,8 +1,8 @@
 /* ==========================================================================
    B案：フルスクリーン・シネマティック エディトリアルスタイル
    B안: 풀스크린 시네마틱 에디토리얼 스타일
-   ※ 40〜70代の落ち着いた顧客層でも快適に読める文字サイズ・コントラスト設計
-   ※ 40~70대 타겟 고객층도 편안하게 읽을 수 있는 글자 크기·명암비 설계
+   ※ 使用フォント：Shippori Mincho (400 / 500 / 700), Cormorant Garamond (400 / 600)
+   ※ 사용 폰트: Shippori Mincho (400 / 500 / 700), Cormorant Garamond (400 / 600)
    ========================================================================== */
 
 /* デザイントークン（CSS変数） / 디자인 토큰 (CSS 변수) */
@@ -52,7 +52,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-serif);
@@ -120,6 +119,10 @@ a {
   color: inherit;
 }
 
+address {
+  font-style: normal;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -175,6 +178,7 @@ img {
   gap: 18px;
   z-index: var(--z-sticky-nav);
   background: rgba(5, 5, 5, 0.90);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-faint);
   transform: translateY(-100%);
@@ -493,6 +497,13 @@ img {
   color: rgba(255, 255, 255, 0.82);
 }
 
+.side-nav-group.sub .ext-icon {
+  font-size: 11px;
+  margin-left: 4px;
+  color: var(--accent-gold);
+  opacity: 0.78;
+}
+
 /* 左中央ブランドタイポグラフィ / 좌측 중앙 브랜드 타이포그래피 */
 .hero-brand-cluster {
   position: relative;
@@ -641,6 +652,7 @@ img {
   align-items: center;
   gap: 18px;
   background: rgba(12, 12, 12, 0.90);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-medium);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
@@ -1028,7 +1040,6 @@ img {
   padding: 34px 38px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--border-light);
-  transition: border-color 0.35s ease, background-color 0.35s ease;
 }
 
 .ed-course-top {
@@ -1628,7 +1639,7 @@ img {
   border: 1px solid var(--border-medium);
   color: var(--text-pure);
   font-family: var(--font-serif);
-  font-size: 15.5px;
+  font-size: 16px;
   letter-spacing: 1px;
   outline: none;
   transition: border-color 0.25s ease, background-color 0.25s ease;
@@ -1686,7 +1697,7 @@ img {
   background: var(--bg-surface);
   color: var(--text-pure);
   font-family: var(--font-serif);
-  font-size: 15.5px;
+  font-size: 16px;
   letter-spacing: 0.8px;
   display: flex;
   justify-content: space-between;
@@ -2056,7 +2067,8 @@ span.flatpickr-weekday {
   margin-bottom: 4px;
 }
 
-.footer-brand span {
+.footer-brand span,
+.footer-brand .footer-address {
   display: block;
   font-size: 13.5px;
   line-height: 1.6;
@@ -2085,6 +2097,41 @@ span.flatpickr-weekday {
   letter-spacing: 2px;
   line-height: 1.5;
   color: var(--text-subtle);
+}
+
+/* ==========================================================================
+   日本語タイポグラフィ調整（不自然な1文字改行・孤立文字の防止）
+   일본어 타이포그래피 최적화 (어중간한 1글자 줄바꿈·외톨이 글자 방지)
+   ========================================================================== */
+html[lang="ja"] {
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+html[lang="ja"] .hero-tagline,
+html[lang="ja"] .editorial-lead,
+html[lang="ja"] .divider-quote,
+html[lang="ja"] .chapter-title,
+html[lang="ja"] .chapter-sub,
+html[lang="ja"] .feature-title,
+html[lang="ja"] .course-name,
+html[lang="ja"] .gateway-title,
+html[lang="ja"] .gateway-desc,
+html[lang="ja"] .modal-title,
+html[lang="ja"] .modal-subtitle {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+html[lang="ja"] .editorial-paragraphs p,
+html[lang="ja"] .chapter-intro,
+html[lang="ja"] .feature-desc,
+html[lang="ja"] .feature-note,
+html[lang="ja"] .journal-lead-desc,
+html[lang="ja"] .ed-course-note,
+html[lang="ja"] .menu-footnotes p {
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 
 /* ==========================================================================
@@ -2183,18 +2230,22 @@ html[lang="en"] .ed-outline-btn {
 }
 
 @media screen and (max-width: 960px) {
-  /* モバイル・タブレットではヒーロー上部から常にメニューにアクセス可能にする / 모바일·태블릿에서는 히어로 상단에서도 항상 메뉴 버튼 접근 가능 */
+  /* モバイル・タブレットではヒーロー上部から常にメニューにアクセス可能にし、セーフエリアと一体化
+     모바일·태블릿에서는 히어로 상단에서도 항상 메뉴 버튼 접근 가능 + 노치/상태바 영역과 일체화 */
   .sticky-nav {
-    padding: 14px 5vw;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 5vw 12px;
     transform: translateY(0);
     opacity: 1;
     background: transparent;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
   }
 
+  .sticky-nav.is-scrolled,
   .sticky-nav.is-shown {
-    background: rgba(5, 5, 5, 0.92);
+    background: rgba(5, 5, 5, 0.88);
+    -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     border-bottom-color: var(--border-faint);
   }
@@ -2234,16 +2285,38 @@ html[lang="en"] .ed-outline-btn {
     font-size: 16px;
   }
 
+  /* モバイルではスリムなフローティング予約バーに縮小 / 모바일에서는 슬림한 플로팅 예약 바로 축소 */
   .floating-reserve-card {
-    bottom: 18px;
-    width: 90vw;
-    justify-content: space-between;
-    padding: 12px 18px 12px 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: calc(100vw - 32px);
+    justify-content: center;
+    gap: 12px;
+    padding: 9px 18px;
+  }
+
+  .floating-thumb {
+    display: none;
+  }
+
+  .floating-info {
+    gap: 2px;
+  }
+
+  .floating-label {
+    font-size: 9.5px;
+    letter-spacing: 1.6px;
   }
 
   .floating-title {
-    white-space: normal;
-    font-size: 14.5px;
+    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+  }
+
+  .floating-arrow {
+    font-size: 14px;
+    margin-left: 2px;
   }
 
   .editorial-section {
@@ -2273,13 +2346,26 @@ html[lang="en"] .ed-outline-btn {
     margin-bottom: 84px;
   }
 
+  /* iOS Safariでabsolute配置画像が高さ0に潰れる不具合を防止
+     iOS Safari에서 absolute 배치 이미지가 높이 0으로 사라지는 현상 방지 */
   .staggered-feature .feature-media,
   .staggered-feature.is-reversed .feature-media {
     grid-column: 1;
     grid-row: 1;
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 11;
-    min-height: 0;
+    min-height: 220px;
     margin-bottom: 28px;
+  }
+
+  .staggered-feature .feature-media img,
+  .staggered-feature.is-reversed .feature-media img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 11;
   }
 
   .staggered-feature .feature-index,
@@ -2362,12 +2448,65 @@ html[lang="en"] .ed-outline-btn {
 }
 
 @media screen and (max-width: 600px) {
+  .pc-br {
+    display: none;
+  }
+
+  /* モバイルでの1文字改行を防ぐため見出し・リードの字間を最適化
+     모바일에서 1글자씩 어중간하게 줄바꿈되는 현상을 막기 위해 제목·리드 자간 최적화 */
+  .hero-tagline {
+    font-size: 15px;
+    letter-spacing: 1.4px;
+  }
+
+  .chapter-title {
+    font-size: clamp(22px, 6vw, 26px);
+    letter-spacing: 3.5px;
+  }
+
+  .chapter-sub {
+    font-size: 14.5px;
+    letter-spacing: 1.2px;
+  }
+
+  .editorial-lead {
+    font-size: 18px;
+    letter-spacing: 1.4px;
+    line-height: 1.85;
+  }
+
+  .divider-quote {
+    font-size: clamp(19px, 5.2vw, 24px);
+    letter-spacing: 4px;
+  }
+
+  .feature-title {
+    font-size: 21px;
+    letter-spacing: 2px;
+  }
+
+  .gateway-title {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .modal-header {
+    padding: 22px 46px 16px;
+  }
+
+  .modal-title {
+    font-size: 18px;
+    letter-spacing: 1.2px;
+  }
+
   .editorial-paragraphs,
   .chapter-intro,
   .feature-desc,
   .journal-lead-desc {
-    font-size: 15.5px;
-    line-height: 2.15;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 2.1;
   }
 
   .journal-photo-grid {
@@ -2375,27 +2514,39 @@ html[lang="en"] .ed-outline-btn {
     gap: 6px;
   }
 
+  /* モバイルではコースカードの左右余白を詰めて本文の横幅を確保
+     모바일에서는 코스 카드 좌우 여백을 줄여 본문 가로 폭 확보 */
+  .menu-editorial {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+
   .ed-course-card {
-    padding: 26px 22px;
+    padding: 22px 16px;
   }
 
   .course-name {
-    font-size: 21px;
-    letter-spacing: 2px;
+    font-size: 20px;
+    letter-spacing: 1.6px;
     white-space: normal;
   }
 
   .ed-course-price {
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .ed-course-items {
     font-size: 15.5px;
-    padding: 12px 16px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    padding: 12px 12px;
   }
 
   .ed-course-note {
-    font-size: 14.5px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    padding-left: 0;
   }
 
   .ed-spec-row {
@@ -2446,6 +2597,11 @@ html[lang="en"] .ed-outline-btn {
 }
 
 @media screen and (max-width: 420px) {
+  html[lang="en"] .floating-title {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
   .footer-links {
     font-size: 14.5px;
     letter-spacing: 1px;
@@ -2508,11 +2664,6 @@ html[lang="en"] .ed-outline-btn {
 
   .staggered-feature:hover .feature-media img {
     transform: scale(1.04);
-  }
-
-  .ed-course-card:hover {
-    border-color: var(--accent-gold-soft);
-    background: rgba(255, 255, 255, 0.038);
   }
 
   .tel-link:hover {
@@ -2605,10 +2756,6 @@ html[lang="en"] .ed-outline-btn {
    モーション軽減設定対応（アクセシビリティ） / 모션 축소 환경 대응 (접근성)
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .thread-line,
   .hero-scroll-line::after {
     animation: none !important;

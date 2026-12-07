@@ -2,20 +2,57 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>鮨と和食 人結 | 仙台・一日四組限定の隠れ家</title>
+  <meta name="description" content="宮城県仙台市・一番町の隠れ家「鮨と和食 人結（えん）」。一日四組様限定・完全予約制にて、宮城県産ササニシキの赤酢舎利と熟成の江戸前鮨、店主が目の前で握る至福のおまかせコースをご提供いたします。">
 
-  <!-- Webフォント / 웹폰트 -->
+  <!-- 正規URL・多言語リンク・OGP（※公開ドメイン確定後、https://example.com/ を実ドメインに100%統一差し替え）
+       정규 URL · 다국어 링크 · OGP (※ 공개 도메인 확정 후 https://example.com/ 을 실제 도메인으로 100% 통일 교체) -->
+  <link rel="canonical" href="https://example.com/">
+  <link rel="alternate" hreflang="ja" href="https://example.com/">
+  <link rel="alternate" hreflang="en" href="https://example.com/index-en.html">
+  <meta property="og:title" content="鮨と和食 人結 | 仙台・一日四組限定の隠れ家">
+  <meta property="og:description" content="仙台・一番町の一日四組様限定・完全予約制の隠れ家。熟成の江戸前鮨と季節の和食を、店主が目の前で握るおまかせコースでご堪能ください。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/img/enn5.jpg">
+  <meta property="og:site_name" content="鮨と和食 人結（えん）">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ファビコン3種セット（SVG・ICO・iOSホーム画面用） / 파비콘 3종 세트 (SVG·ICO·iOS 홈 화면용) -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+  <!-- iOS入力フォーカス時の自動拡大のみ動的に防止（ピンチズームは許可）
+       iOS 입력창 포커스 시 자동 확대만 동적 차단 (핀치 줌 허용) -->
+  <script>
+    (function () {
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        var vp = document.querySelector('meta[name="viewport"]');
+        if (vp && vp.content.indexOf('maximum-scale') === -1) {
+          vp.setAttribute('content', vp.content + ', maximum-scale=1.0');
+        }
+      }
+    })();
+  </script>
+
+  <!-- Webフォント（実際に使用する書体・ウェイトのみ読込） / 웹폰트 (실제 사용하는 서체·굵기만 로드) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
 
   <!-- 外部CSSライブラリ / 외부 CSS 라이브러리 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
   <!-- B案専用スタイルシート / B안 전용 스타일시트 -->
-  <link rel="stylesheet" href="./style.css?v=18">
+  <link rel="stylesheet" href="./style.css?v=21">
 
   <!-- 言語切り替え時の初期フェード制御（ちらつき防止） / 언어 전환 시 초기 페이드 제어 (깜빡임 방지) -->
   <script>
@@ -29,7 +66,7 @@
   <!-- スクロール追従ミニマル固定ヘッダー / 스크롤 시 나타나는 미니멀 고정 상단 바 -->
   <header class="sticky-nav" id="stickyNav">
     <a href="#top" class="sticky-brand">
-      <img src="./SVG/キリコLogo.svg" alt="人結 ロゴ">
+      <img src="./SVG/キリコLogo.svg" alt="人結 ロゴ" width="30" height="30">
       <span>鮨と和食 人結</span>
     </a>
     <nav class="sticky-links" aria-label="メインナビゲーション">
@@ -132,17 +169,17 @@
         </div>
         <div class="side-nav-divider"></div>
         <div class="side-nav-group sub">
-          <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer">ヒトサラ予約</a>
-          <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer">一休予約</a>
-          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer">ヒトサラ予約<span class="ext-icon" aria-hidden="true">↗</span></a>
+          <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer">一休予約<span class="ext-icon" aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer">Instagram<span class="ext-icon" aria-hidden="true">↗</span></a>
+          <a href="https://www.facebook.com/enn.sendai" target="_blank" rel="noopener noreferrer">Facebook<span class="ext-icon" aria-hidden="true">↗</span></a>
         </div>
       </nav>
 
       <!-- 左中央ブランドタイポグラフィ / 좌측 중앙 브랜드 타이포그래피 -->
       <div class="hero-brand-cluster">
         <div class="hero-logo-mark">
-          <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結 ロゴ">
+          <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結 ロゴ" width="60" height="60">
         </div>
         <h1 class="hero-main-name">鮨と和食 人結</h1>
         <p class="hero-en-sub">SUSHITOWASHOKU ENN — SENDAI</p>
@@ -211,7 +248,7 @@
 
     <!-- シネマティック・ブリッジバナー（固定窓パララックス） / 시네마틱 브릿지 배너 (고정 배경 창문 패럴랙스) -->
     <div class="cinematic-divider">
-      <img src="./img/enn4.jpg" alt="人結 空間の静寂">
+      <img src="./img/enn4.jpg" alt="人結 空間の静寂" width="1024" height="767" loading="lazy">
       <div class="divider-overlay">
         <p class="divider-quote reveal">一日四組という、贅沢。</p>
       </div>
@@ -232,7 +269,7 @@
         <!-- 記事1：左大型写真・右テキスト / 기사 1: 좌측 대형 사진 · 우측 텍스트 -->
         <article class="staggered-feature reveal">
           <div class="feature-media">
-            <img src="./img/enn5.jpg" alt="江戸前 技仕立て">
+            <img src="./img/enn5.jpg" alt="江戸前 技仕立て" width="1024" height="767" loading="lazy">
           </div>
           <span class="feature-index">I. EDOMAE TECHNIQUE</span>
           <div class="feature-main">
@@ -252,7 +289,7 @@
         <!-- 記事2：右大型写真・左テキスト（反転配置） / 기사 2: 우측 대형 사진 · 좌측 텍스트 (반전 배치) -->
         <article class="staggered-feature is-reversed reveal">
           <div class="feature-media">
-            <img src="./img/enn1.jpg" alt="目の前で握る、至福の歓び">
+            <img src="./img/enn1.jpg" alt="目の前で握る、至福の歓び" width="1024" height="767" loading="lazy">
           </div>
           <span class="feature-index">II. LIVE TABLE-SIDE PERFORMANCE</span>
           <div class="feature-main">
@@ -335,37 +372,37 @@
              3열×3행 9장 그리드 (마지막 2장은 추가 사진 확보 시 교체용 임시 배치) -->
         <div class="journal-photo-grid reveal delay-1">
           <figure class="journal-grid-item">
-            <img src="./img/enn2.jpg" alt="丁寧な仕込みを施した海老の握り" loading="lazy">
+            <img src="./img/enn2.jpg" alt="丁寧な仕込みを施した海老の握り" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn3.jpg" alt="赤酢舎利と旬の本鮪の握り" loading="lazy">
+            <img src="./img/enn3.jpg" alt="赤酢舎利と旬の本鮪の握り" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn5.jpg" alt="旬の江戸前握り" loading="lazy">
+            <img src="./img/enn5.jpg" alt="旬の江戸前握り" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn1.jpg" alt="目の前で握る一貫" loading="lazy">
+            <img src="./img/enn1.jpg" alt="目の前で握る一貫" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn4.jpg" alt="静寂の和空間" loading="lazy">
+            <img src="./img/enn4.jpg" alt="静寂の和空間" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn6.jpg" alt="店舗外観・エントランス" loading="lazy">
+            <img src="./img/enn6.jpg" alt="店舗外観・エントランス" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn7.jpg" alt="温もりあるテーブル客席" loading="lazy">
+            <img src="./img/enn7.jpg" alt="温もりあるテーブル客席" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn3.jpg" alt="季節の熟成ネタ" loading="lazy">
+            <img src="./img/enn3.jpg" alt="季節の熟成ネタ" width="1024" height="767" loading="lazy">
           </figure>
           <figure class="journal-grid-item">
-            <img src="./img/enn2.jpg" alt="職人技が光る一貫" loading="lazy">
+            <img src="./img/enn2.jpg" alt="職人技が光る一貫" width="1024" height="767" loading="lazy">
           </figure>
         </div>
 
         <div class="journal-bottom-cta reveal">
           <a href="https://www.instagram.com/enn.sendai/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">
-            公式Instagram（@enn.sendai） <span aria-hidden="true">↗</span>
+            公式Instagramを見る <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -382,7 +419,7 @@
         <div class="ed-info-grid reveal delay-1">
           <div class="ed-info-visual">
             <div class="ed-building-photo">
-              <img src="./img/enn6.jpg" alt="DK一番町ビル 1F">
+              <img src="./img/enn6.jpg" alt="DK一番町ビル 1F" width="1024" height="767" loading="lazy">
               <div class="ed-building-caption">
                 <span>LOCATION</span>
                 <strong>DK一番町ビル 1F</strong>
@@ -403,7 +440,7 @@
             <div class="ed-spec-row">
               <div class="ed-spec-key">住所</div>
               <div class="ed-spec-val">
-                〒980-0811<br>宮城県仙台市青葉区一番町2-7-9 DK一番町ビル 1F
+                <address class="ed-address">〒980-0811<br>宮城県仙台市青葉区一番町2-7-9 DK一番町ビル 1F</address>
                 <div class="map-link-wrap">
                   <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AE%A8%E3%81%A8%E5%92%8C%E9%A3%9F+%E4%BA%BA%E7%B5%90+%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E4%B8%80%E7%95%AA%E7%94%BA2-7-9+DK%E4%B8%80%E7%95%AA%E7%94%BA%E3%83%93%E3%83%AB" target="_blank" rel="noopener noreferrer" class="map-link-btn">
                     Googleマップで見る <span aria-hidden="true">↗</span>
@@ -462,7 +499,7 @@
             <span class="gateway-tag">DIRECT WEB RESERVATION</span>
             <h3 class="gateway-title">WEB直接ご予約・お問い合わせ</h3>
             <p class="gateway-desc">
-              おまかせコース・ご希望日時を選択し、<br>
+              おまかせコース・ご希望日時を選択し、<br class="pc-br">
               店舗へ直接ご予約リクエストをお送りいただけます。
             </p>
             <button type="button" class="ed-solid-btn" data-open-reserve>
@@ -475,12 +512,12 @@
             <span class="gateway-tag">PARTNER PLATFORMS</span>
             <h3 class="gateway-title">提携サイトでの即時予約</h3>
             <p class="gateway-desc">
-              ポイントのご利用や即時確定をご希望のお客様は、<br>
+              ポイントのご利用や即時確定をご希望のお客様は、<br class="pc-br">
               下記提携サイトより空席をご確認いただけます。
             </p>
             <div class="gateway-partner-links">
-              <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">ヒトサラで予約 <span aria-hidden="true">→</span></a>
-              <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">一休レストランで予約 <span aria-hidden="true">→</span></a>
+              <a href="https://hitosara.com/0031119365/" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">ヒトサラで予約 <span aria-hidden="true">↗</span></a>
+              <a href="https://restaurant.ikyu.com/149238" target="_blank" rel="noopener noreferrer" class="ed-outline-btn">一休レストランで予約 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
@@ -491,7 +528,7 @@
   <!-- スクロール後に表示される下部フローティング予約カード / 다음 섹션으로 스크롤 시 나타나는 하단 플로팅 예약 카드 -->
   <a href="#reserve" class="floating-reserve-card" id="floatingReserveCard" data-open-reserve aria-hidden="true" tabindex="-1">
     <div class="floating-thumb">
-      <img src="./img/enn5.jpg" alt="おまかせコース">
+      <img src="./img/enn5.jpg" alt="おまかせコース" width="1024" height="767" loading="lazy">
     </div>
     <div class="floating-info">
       <span class="floating-label">LIMITED TO 4 PARTIES / DAY</span>
@@ -504,10 +541,10 @@
   <footer class="ed-footer">
     <div class="editorial-container footer-inner">
       <div class="footer-brand">
-        <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結">
+        <img src="./SVG/キリコLogo.svg" alt="鮨と和食 人結" width="40" height="40" loading="lazy">
         <div>
           <strong>鮨と和食 人結</strong>
-          <span>宮城県仙台市青葉区一番町2-7-9 DK一番町ビル&nbsp;1F</span>
+          <address class="footer-address">宮城県仙台市青葉区一番町2-7-9 DK一番町ビル&nbsp;1F</address>
         </div>
       </div>
 
@@ -622,6 +659,6 @@
   <!-- 外部JSライブラリ＆メインスクリプト / 외부 JS 라이브러리 & 메인 스크립트 -->
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=8"></script>
 </body>
 </html>
